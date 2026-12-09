@@ -24,8 +24,12 @@ st.set_page_config(
 )
 
 # Display a header image
-image = Image.open(REPO_DIR / 'solarpanel.jpeg')  # Use a relevant image for solar energy
-st.image(image, caption="Harnessing the Power of the Sun", use_container_width=True)
+image_path = REPO_DIR / "solarpanel.jpeg"
+if image_path.exists():
+    image = Image.open(image_path)
+    st.image(image, caption="Harnessing the Power of the Sun", use_container_width=True)
+else:
+    st.info("Solar panel illustration is not bundled with this repository; the prediction model works without it.")
 
 # Create a simple form for user input
 st.title("Solar Power Generation Prediction")
