@@ -3,11 +3,16 @@
 
 import streamlit as st
 import pickle
+from pathlib import Path
+
 import numpy as np
 from PIL import Image
 
+ROOT_DIR = Path(__file__).resolve().parent
+REPO_DIR = ROOT_DIR.parent
+
 # Load the trained model
-model_path = r'C:\Users\HP\Desktop\Data Science\EXCLER Projects\G\gradient_boosting_model1.pkl'
+model_path = ROOT_DIR / 'gradient_boosting_model1.pkl'
 with open(model_path, 'rb') as file:
     model = pickle.load(file)
 
@@ -19,8 +24,8 @@ st.set_page_config(
 )
 
 # Display a header image
-image = Image.open(r'C:\Users\HP\Desktop\Data Science\EXCLER Projects\G\solarpanel.jpeg')  # Use a relevant image for solar energy
-st.image(image, caption="Harnessing the Power of the Sun", use_column_width=True)
+image = Image.open(REPO_DIR / 'solarpanel.jpeg')  # Use a relevant image for solar energy
+st.image(image, caption="Harnessing the Power of the Sun", use_container_width=True)
 
 # Create a simple form for user input
 st.title("Solar Power Generation Prediction")
